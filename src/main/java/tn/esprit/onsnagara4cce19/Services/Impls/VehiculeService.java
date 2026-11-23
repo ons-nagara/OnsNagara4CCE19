@@ -87,6 +87,16 @@ public class VehiculeService implements IVehiculeService {
     }
 
     @Override
+    public Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence) {
+        Agence agence = agenceRepository.findById(idAgence).orElse(null);
+        if (agence != null) {
+            vehicule.setAgence(agence);
+            return vehiculeRepository.save(vehicule);
+        }
+        return null;
+    }
+
+    @Override
     public Vehicule unassignVehiculeFromAgence(Long idVehicule) {
         Vehicule vehicule = vehiculeRepository.findById(idVehicule).orElse(null);
         if (vehicule != null) {

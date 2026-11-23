@@ -66,6 +66,13 @@ public class VehiculeRestController {
         return vehiculeService.assignVehiculeToAgenceAndEquipement(idVehicule, idAgence, idEquipement);
     }
 
+    @Operation(summary = "Ajouter un nouveau véhicule et l'affecter à une agence")
+    @PostMapping("/agence/{idAgence}")
+    public Vehicule addVehiculeAndAssignToAgence(@RequestBody Vehicule vehicule,
+                                                 @PathVariable Long idAgence) {
+        return vehiculeService.addVehiculeAndAssignToAgence(vehicule, idAgence);
+    }
+
     @Operation(summary = "Désaffecter un véhicule de son agence")
     @PutMapping("/{idVehicule}/desaffecter-agence")
     public Vehicule unassignVehiculeFromAgence(@PathVariable Long idVehicule) {

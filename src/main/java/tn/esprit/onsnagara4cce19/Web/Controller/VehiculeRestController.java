@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.onsnagara4cce19.Domain.Vehicule;
 import tn.esprit.onsnagara4cce19.Services.Impls.VehiculeService;
+import tn.esprit.onsnagara4cce19.Web.Dto.VehiculeDto;
 
 import java.util.List;
 
@@ -91,4 +92,10 @@ public class VehiculeRestController {
                                                             @PathVariable Long idEquipement) {
         return vehiculeService.unassignVehiculeFromAgenceAndEquipement(idVehicule, idEquipement);
     }
+
+    @GetMapping("/dto/{id}")
+    public VehiculeDto getVehiculeDtoById(@PathVariable Long id) {
+        return vehiculeService.getVehiculeDtoById(id);
+    }
+
 }

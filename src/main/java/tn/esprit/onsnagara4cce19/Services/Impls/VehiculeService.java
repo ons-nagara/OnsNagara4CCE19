@@ -1,5 +1,6 @@
 package tn.esprit.onsnagara4cce19.Services.Impls;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.onsnagara4cce19.Domain.Vehicule;
@@ -9,6 +10,7 @@ import tn.esprit.onsnagara4cce19.Domain.Agence;
 import tn.esprit.onsnagara4cce19.Repositories.IAgenceRepository;
 import tn.esprit.onsnagara4cce19.Domain.Equipement;
 import tn.esprit.onsnagara4cce19.Repositories.IEquipementRepository;
+import tn.esprit.onsnagara4cce19.Web.Dto.VehiculeDto;
 
 import java.util.List;
 
@@ -127,6 +129,30 @@ public class VehiculeService implements IVehiculeService {
             return vehiculeRepository.save(vehicule);
         }
         return null;
+    }
+
+    @Override
+    public VehiculeDto toDto(Vehicule vehicule) {
+        if (vehicule == null) {
+            return null;
+        }
+        VehiculeDto dto = new VehiculeDto();
+        dto.setImmatriculation(vehicule.getImmatriculation());
+        dto.setMarque(vehicule.getMarque());
+        dto.setModele(vehicule.getModele());
+        dto.setCategorie(vehicule.getCategorie());
+        dto.setTarifJournalier(vehicule.getTarifJournalier());
+        if (vehicule.getAgence() != null) {
+            dto.setNomAgence(vehicule.getAgence().getNom());
+        }
+        return dto;
+    }
+
+    @Override
+    public VehiculeDto getVehiculeDtoById(Long id) {
+        Vehicule vehicule = vehiculeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable avec l'id : " + id));
+        return toDto(vehicule);
     }
 
 }

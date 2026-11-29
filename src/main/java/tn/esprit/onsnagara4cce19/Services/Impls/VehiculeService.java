@@ -12,6 +12,7 @@ import tn.esprit.onsnagara4cce19.Domain.Equipement;
 import tn.esprit.onsnagara4cce19.Repositories.IEquipementRepository;
 import tn.esprit.onsnagara4cce19.Web.Dto.VehiculeDto;
 
+import java.util.HashSet;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -129,6 +130,21 @@ public class VehiculeService implements IVehiculeService {
             return vehiculeRepository.save(vehicule);
         }
         return null;
+    }
+
+    @Override
+    public Vehicule addVehiculeWithEquipementAndAssignToAgence(Vehicule vehicule, Long idEquipement, Long idAgence) {
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new EntityNotFoundException("Equipement introuvable avec l'id : " + idEquipement));
+        if (vehicule.getEquipements() == null) {
+            vehicule.setEquipements(new HashSet<>());
+        }
+        vehicule.getEquipements().add(equipement);
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new EntityNotFoundException("Agence introuvable avec l'id : " + idAgence));
+        vehicule.setAgence(agence);
+
+        return vehiculeRepository.save(vehicule);
     }
 
     @Override

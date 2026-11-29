@@ -93,6 +93,14 @@ public class VehiculeRestController {
         return vehiculeService.unassignVehiculeFromAgenceAndEquipement(idVehicule, idEquipement);
     }
 
+    @Operation(summary = "Ajouter un véhicule avec un équipement et l'affecter à une agence")
+    @PostMapping("/equipement/{idEquipement}/agence/{idAgence}")
+    public Vehicule addVehiculeWithEquipementAndAssignToAgence(@RequestBody Vehicule vehicule,
+                                                               @PathVariable Long idEquipement,
+                                                               @PathVariable Long idAgence) {
+        return vehiculeService.addVehiculeWithEquipementAndAssignToAgence(vehicule, idEquipement, idAgence);
+    }
+
     @GetMapping("/dto/{id}")
     public VehiculeDto getVehiculeDtoById(@PathVariable Long id) {
         return vehiculeService.getVehiculeDtoById(id);

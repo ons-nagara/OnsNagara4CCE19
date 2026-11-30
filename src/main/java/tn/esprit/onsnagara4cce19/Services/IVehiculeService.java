@@ -1,8 +1,10 @@
 package tn.esprit.onsnagara4cce19.Services;
 
+import tn.esprit.onsnagara4cce19.Domain.CategorieVehicule;
 import tn.esprit.onsnagara4cce19.Domain.Vehicule;
 import tn.esprit.onsnagara4cce19.Web.Dto.VehiculeDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -19,7 +21,9 @@ public interface IVehiculeService {
     Vehicule unassignVehiculeFromEquipement(Long idVehicule, Long idEquipement);
     Vehicule unassignVehiculeFromAgenceAndEquipement(Long idVehicule, Long idEquipement);
     Vehicule addVehiculeWithEquipementAndAssignToAgence(Vehicule vehicule, Long idEquipement, Long idAgence);
-    VehiculeDto toDto(Vehicule vehicule);
     VehiculeDto getVehiculeDtoById(Long id);
+    List<Vehicule> getVehiculesByCategorie(CategorieVehicule categorie);
+    List<Vehicule> getVehiculesByCategorieAndTarif(CategorieVehicule categorie, BigDecimal tarifMin, BigDecimal tarifMax);
+    List<Vehicule> getVehiculesByCategorieAndAgence(CategorieVehicule categorie, String nomAgence);
 
 }

@@ -2,6 +2,8 @@ package tn.esprit.onsnagara4cce19.Domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import java.math.BigDecimal;
@@ -26,6 +28,8 @@ public class Vehicule {
     String modele;
     @Enumerated(EnumType.STRING)
     CategorieVehicule categorie;
+    @NotNull(message = "Le tarif journalier est obligatoire")
+    @PositiveOrZero(message = "Le tarif journalier doit être positif")
     BigDecimal tarifJournalier;
     @Enumerated(EnumType.STRING)
     StatutVehicule statut;

@@ -165,4 +165,26 @@ public class VehiculeService implements IVehiculeService {
                                                            String nomAgence) {
         return vehiculeRepository.findByCategorieAndAgenceNomIgnoreCase(categorie, nomAgence);
     }
+
+    // ===== JPQL =====
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieAndNomAgenceJPQL1(CategorieVehicule categorie, String nomAgence) {
+        return vehiculeRepository.findVehiculesByCategorieAndNomAgenceJPQL1(categorie, nomAgence);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieAndNomAgenceJPQL2(CategorieVehicule categorie, String nomAgence) {
+        return vehiculeRepository.findVehiculesByCategorieAndNomAgenceJPQL2(categorie, nomAgence);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesReservesByEmailClientJPQL1(String email) {
+        return vehiculeRepository.findVehiculesReservesByEmailClientJPQL1(email);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesReservesByEmailClientJPQL2(String email) {
+        return vehiculeRepository.findVehiculesReservesByEmailClientJPQL2(email);
+    }
 }

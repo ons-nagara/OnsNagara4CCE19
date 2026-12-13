@@ -26,4 +26,9 @@ public interface IVehiculeService {
     List<Vehicule> getVehiculesByCategorieAndTarif(CategorieVehicule categorie, BigDecimal tarifMin, BigDecimal tarifMax);
     List<Vehicule> getVehiculesByCategorieAndAgence(CategorieVehicule categorie, String nomAgence);
 
+    // JPQL
+    List<Vehicule> getVehiculesByCategorieAndNomAgenceJPQL1(CategorieVehicule categorie, String nomAgence);
+    List<Vehicule> getVehiculesByCategorieAndNomAgenceJPQL2(CategorieVehicule categorie, String nomAgence);
+    List<Vehicule> getVehiculesReservesByEmailClientJPQL1(String email);
+    List<Vehicule> getVehiculesReservesByEmailClientJPQL2(String email);
 }

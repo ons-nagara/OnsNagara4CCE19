@@ -157,4 +157,37 @@ public class VehiculeRestController {
         return vehiculeMapper.toDtoList(
                 vehiculeService.getVehiculesByCategorieAndAgence(categorie, nomAgence));
     }
+
+    // ===== JPQL a) =====
+
+    @Operation(summary = "JPQL (écriture 1) : véhicules d'une catégorie dans une agence donnée")
+    @GetMapping("/jpql1/categorie/{categorie}/agence/{nomAgence}")
+    public List<VehiculeDto> getVehiculesByCategorieAndNomAgenceJPQL1(@PathVariable CategorieVehicule categorie,
+                                                                      @PathVariable String nomAgence) {
+        return vehiculeMapper.toDtoList(
+                vehiculeService.getVehiculesByCategorieAndNomAgenceJPQL1(categorie, nomAgence));
+    }
+
+    @Operation(summary = "JPQL (écriture 2) : véhicules d'une catégorie dans une agence donnée")
+    @GetMapping("/jpql2/categorie/{categorie}/agence/{nomAgence}")
+    public List<VehiculeDto> getVehiculesByCategorieAndNomAgenceJPQL2(@PathVariable CategorieVehicule categorie,
+                                                                      @PathVariable String nomAgence) {
+        return vehiculeMapper.toDtoList(
+                vehiculeService.getVehiculesByCategorieAndNomAgenceJPQL2(categorie, nomAgence));
+    }
+
+    // ===== JPQL b) =====
+
+    @Operation(summary = "JPQL (écriture 1) : véhicules réservés par un client (email)")
+    @GetMapping("/jpql1/reserves")
+    public List<VehiculeDto> getVehiculesReservesByEmailClientJPQL1(@RequestParam String email) {
+        return vehiculeMapper.toDtoList(vehiculeService.getVehiculesReservesByEmailClientJPQL1(email));
+    }
+
+    @Operation(summary = "JPQL (écriture 2) : véhicules réservés par un client (email)")
+    @GetMapping("/jpql2/reserves")
+    public List<VehiculeDto> getVehiculesReservesByEmailClientJPQL2(@RequestParam String email) {
+        return vehiculeMapper.toDtoList(vehiculeService.getVehiculesReservesByEmailClientJPQL2(email));
+    }
+
 }
